@@ -1,0 +1,6 @@
+socket == 0.5.3
+threading == 1.4.0
+time == 1.0.0
+tkinter == 3.8.2
+pyttsx3 == 2.90
+pyinstaller == 5.10.1
