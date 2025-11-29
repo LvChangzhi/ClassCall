@@ -1,0 +1,52 @@
+name: Package Python Scripts to EXE
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.13'
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r Pack_requirements/requirements.txt
+        pip install pyinstaller
+
+    - name: Create teacher_caller executable
+      run: |
+        pyinstaller --onefile --windowed --icon=Pack_requirements/Icons/teacher_caller_icon.ico --name=teacher_caller Teacher_caller/teacher_caller.py
+      working-directory: ./
+
+    - name: Create classroom_receiver executable
+      run: |
+        pyinstaller --onefile --windowed --icon=Pack_requirements/Icons/classroom_receiver_icon.ico --name=classroom_receiver Classroom_receiver/classroom_receiver.py
+      working-directory: ./
+
+    - name: Upload teacher_caller executable
+      uses: actions/upload-artifact@v3
+      with:
+        name: teacher_caller.exe
+        path: dist/teacher_caller.exe
+
+    - name: Upload classroom_receiver executable
+      uses: actions/upload-artifact@v3
+      with:
+        name: classroom_receiver.exe
+        path: dist/classroom_receiver.exe
+
+    - name: Upload all executables as one artifact
+      uses: actions/upload-artifact@v3
+      with:
+        name: executables
+        path: dist/
+        
