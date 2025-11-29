@@ -5,16 +5,16 @@ on:
 
 jobs:
   build:
-    runs-on: windows-latest # 或者明确指定 windows-2025，如果需要
+    runs-on: windows-latest
 
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
 
     - name: Set up Python
-      uses: actions/setup-python@v5 # 推荐使用最新的 setup-python v5
+      uses: actions/setup-python@v5
       with:
-        python-version: '3.13' # 使用较新的 Python 版本
+        python-version: '3.13'
 
     - name: Install dependencies
       run: |
@@ -22,15 +22,15 @@ jobs:
         pip install -r Pack_requirements/requirements.txt
         pip install pyinstaller
 
+    # 注意：现在图标文件在脚本所在目录，使用相对路径
     - name: Create teacher_caller executable
       run: |
-        pyinstaller --onefile --windowed --icon=Pack_requirements/Icons/teacher_caller_icon.ico --name=teacher_caller Teacher_caller/teacher_caller.py
+        pyinstaller --onefile --windowed --icon=Pack_requirements/Icons/teacher_caller.ico --name=teacher_caller Teacher_caller/teacher_caller.py
 
     - name: Create classroom_receiver executable
       run: |
-        pyinstaller --onefile --windowed --icon=Pack_requirements/Icons/classroom_receiver_icon.ico --name=classroom_receiver Classroom_receiver/classroom_receiver.py
+        pyinstaller --onefile --windowed --icon=Pack_requirements/Icons/classroom_receiver.ico --name=classroom_receiver Classroom_receiver/classroom_receiver.py
 
-    # --- 使用 v4 版本的 upload-artifact ---
     - name: Upload teacher_caller executable
       uses: actions/upload-artifact@v4
       with:
@@ -48,3 +48,5 @@ jobs:
       with:
         name: executables
         path: dist/
+
+
